@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Restore a curated Plasma desktop in the current user's profile."""
 import argparse
+import compat
 import contextlib
 import json
 import os
@@ -143,7 +144,27 @@ def shortcuts(put, test):
          'EmptyIcon=user-trash\n')
 
 
-def stage(directory, options):
+def portable_palette(text, kde):
+    """Only touch recognized keys that the running desktop already uses."""
+    if not compat.supports_palette(text):
+        raise RuntimeError('KDE 配置已变化。请重新检查安装模式。')
+    lines = text.splitlines(keepends=True)
+    group = ''
+    for index,line in enumerate(lines):
+        if line.startswith('['):
+            group = line.rstrip('\r\n')[1:-1]
+            continue
+        key, sep, old = line.partition('=')
+        if not sep or key not in kde.get(group, {}):
+            continue
+        if ((group,key) in (('Icons','Theme'),('General','ColorScheme'))
+                or group.startswith(('Colors:', 'ColorEffects:'))):
+            end = old[len(old.rstrip('\r\n')):]
+            lines[index] = key+'='+kde[group][key]+end
+    return ''.join(lines)
+
+
+def stage(directory, options, plan):
     targets = []
 
     def put(path, text, mode=0o600):
@@ -153,8 +174,14 @@ def stage(directory, options):
         file.chmod(mode)
         targets.append(path)
 
-    for pattern in ['plasma/*/*','aurorae/themes/*','kwin/*/*','locale/*/LC_MESSAGES/*.mo',
-                    'icons/PlasmaFluentLight','color-schemes/*.colors']:
+    patterns = ['color-schemes/*.colors']
+    patterns.append('icons/PlasmaFluentLight')
+    if plan.mode in ('full','theme'):
+        patterns.append('plasma/desktoptheme/*')
+    if plan.full:
+        patterns += ['plasma/plasmoids/*','plasma/look-and-feel/*','aurorae/themes/*',
+                     'kwin/*/*','locale/*/LC_MESSAGES/*.mo']
+    for pattern in patterns:
         for src in sorted((BASE/'share').glob(pattern)):
             path = SHARE/src.relative_to(BASE/'share')
             dest = directory/path
@@ -164,10 +191,11 @@ def stage(directory, options):
             else:
                 shutil.copyfile(src,dest)
             targets.append(path)
-    kv = Path('Kvantum/Windows-modern')
-    shutil.copytree(BASE/kv,directory/CFG/kv)
-    targets.append(CFG/kv)
-    if not options.stock_desktop and shutil.which('patch') and (Path('/usr/share')/DESKTOP).exists():
+    if plan.full:
+        kv = Path('Kvantum/Windows-modern')
+        shutil.copytree(BASE/kv,directory/CFG/kv)
+        targets.append(CFG/kv)
+    if plan.full and not options.stock_desktop and shutil.which('patch') and (Path('/usr/share')/DESKTOP).exists():
         dest = directory/SHARE/DESKTOP
         shutil.copytree(Path('/usr/share')/DESKTOP,dest)
         res = sp.run(['patch','--batch','--fuzz=0','-p0','-i',BASE/'assets/desktop.patch'],cwd=dest/'contents/ui')
@@ -176,17 +204,29 @@ def stage(directory, options):
         else:
             print('桌面组件版本不同，跳过文字阴影补丁。')
     settings = load('settings.json')
-    if not options.test and shutil.which('fc-match'):
+    if not plan.full:
+        # Use a whitelist so that new effect and applet settings cannot leak into fallback modes.
+        kde = settings['kdeglobals']
+        settings = {'kdeglobals':{k:v for k,v in kde.items()
+                                  if k in ('Icons','General') or k.startswith(('Colors:', 'ColorEffects:'))},
+                    'plasmarc':settings['plasmarc']}
+    if plan.full and not options.test and shutil.which('fc-match'):
         font = sp.check_output(['fc-match','-f','%{family}','HarmonyOS Sans SC'],text=True)
         if 'HarmonyOS Sans SC' in font:
             spec='HarmonyOS Sans SC,10,-1,5,50,0,0,0,0,0'
             settings['kdeglobals']['General'].update(dict.fromkeys(
                 ['font','menuFont','smallestReadableFont','taskbarFont','toolBarFont'],spec))
             settings['kdeglobals']['WM']['activeFont']=spec
-    put(LAYOUT,layout(options,settings))
+    if plan.portable:
+        path = CFG/'kdeglobals'
+        put(path,portable_palette(read(HOME/path),settings['kdeglobals']))
+    if plan.assets or plan.portable:
+        settings = {}
+    if plan.full:
+        put(LAYOUT,layout(options,settings))
     for file, changes in settings.items():
         put(CFG/file,merge(read(HOME/CFG/file),changes))
-    if not options.no_shortcuts:
+    if plan.full and not options.no_shortcuts:
         shortcuts(put,options.test)
     if len(set(targets)) != len(targets):
         raise RuntimeError('重复的安装路径')
@@ -252,8 +292,8 @@ def apply(directory,targets,root):
 
 
 @contextlib.contextmanager
-def session(test):
-    if test:
+def session(skip):
+    if skip:
         yield
         return
     unit = ['systemctl','--user']
@@ -273,18 +313,22 @@ def session(test):
     print('请注销并重新登录，使窗口主题、光标和欢迎屏幕完全生效。')
 
 
-def check():
-    print('参考环境为 CachyOS / Arch KDE Plasma 6.8.4，使用默认 XDG 路径。')
-    for tool in ['plasmashell','kwin_wayland','xdg-user-dir','patch','kbuildsycoca6','systemctl','pgrep']:
-        if not shutil.which(tool):
-            print('未找到', tool)
-    if shutil.which('pacman'):
-        packages = 'plasma-desktop plasma-workspace plasma-nm plasma-pa aurorae kvantum ksystemstats kscreen milou bluez-qt qt6-5compat'.split()
-        missing = [p for p in packages if sp.run(['pacman','-Qq',p],capture_output=True).returncode]
-        if missing:
-            print('缺少软件包',*missing)
-    print('将替换主屏底部面板，合并主题配置，按需创建桌面入口。')
-    print('仅检查，未做修改。安装请使用 --apply，可同时指定 --city。')
+def preview(versions, parser):
+    if not all(re.fullmatch(r'\d+\.\d+(?:\.\d+)?', v) for v in versions):
+        parser.error('请输入 Plasma 和 Qt 版本，例如 --preview 7.0 7.0')
+    print('仅预览版本规则，不检测本机依赖，也不会安装。')
+    choice = compat.select(*(compat.version(v) for v in versions))
+    choice.describe()
+    if choice.assets:
+        print('若新版本已有可识别的图标和配色键，实际检测时可进入通用模式。')
+
+
+def show_plan(plan):
+    plan.describe()
+    if not plan.full:
+        print('本次不改面板。若沿用旧家目录，旧组件不会被自动卸载。')
+    if plan.assets:
+        print('资源目录', HOME/SHARE)
 
 
 def main():
@@ -296,30 +340,27 @@ def main():
     parser.add_argument('--city',default='',help='天气城市名或气象站号')
     parser.add_argument('--stock-desktop',action='store_true',help='不应用桌面文字补丁')
     parser.add_argument('--no-shortcuts',action='store_true',help='不创建桌面快捷方式')
+    action.add_argument('--preview',nargs=2,metavar=('PLASMA','QT'),help='只预览指定版本的匹配结果')
+    parser.add_argument('--resources-only',action='store_true',help='只安装资源，不激活或改配置')
     options = parser.parse_args()
+    if options.preview:
+        return preview(options.preview,parser)
     if not re.fullmatch(r'[\w ·-]{0,48}',options.city):
         parser.error('请提供正常的城市名或气象站号')
     if options.test:
         return test(options)
-    if not (options.apply or options.restore):
-        return check()
+    if not options.restore:
+        plan = compat.detect(read(HOME/LAYOUT),options.resources_only,read(HOME/CFG/'kdeglobals'))
+        show_plan(plan)
+        if not options.apply:
+            print('仅检查，未做修改。安装请使用 --apply。')
+            return
     if os.getuid()==0:
         parser.error('请使用普通用户运行，无需 sudo')
     for var,path in [('XDG_CONFIG_HOME',CFG),('XDG_DATA_HOME',SHARE),('XDG_STATE_HOME',BACKUPS.parent)]:
         if Path(os.environ.get(var,HOME/path)) != HOME/path:
             parser.error('暂不支持非标准路径 '+var)
-    if options.apply:
-        for name in ['systemctl','pgrep','xdg-user-dir','plasmashell']:
-            if not shutil.which(name):
-                parser.error(f'缺少 {name}，请先安装依赖')
-        version = sp.check_output(['plasmashell','--version'],text=True).strip()
-        if not re.search(r'\b6\.\d+',version):
-            parser.error('仅支持 KDE Plasma 6')
-        if '6.8.' not in version:
-            print('当前桌面版本', version, '，模板基于 6.8，建议先运行 --test。')
-    if options.apply and not (Path('/usr/share')/DESKTOP/'metadata.json').is_file():
-        parser.error('请先安装 KDE Plasma 6 桌面')
-    if options.apply and not options.city and os.isatty(0):
+    if options.apply and plan.full and not options.city and os.isatty(0):
         options.city = input('天气城市（留空稍后配置） ').strip()
         if not re.fullmatch(r'[\w ·-]{0,48}',options.city):
             parser.error('城市名无效')
@@ -332,17 +373,27 @@ def main():
         history = sorted(root.glob('*/manifest.json'))
         if not history:
             parser.error('没有待还原的备份')
-        with session(False):
+        # Old backups use the same path list. Only a saved panel requires stopping Plasma.
+        paths = json.loads(history[-1].read_text())
+        with session(str(LAYOUT) not in paths):
             restore(history[-1].parent)
+        if str(LAYOUT) not in paths:
+            print('如有需要，请注销后重新登录。')
     else:
         with tempfile.TemporaryDirectory(dir=root) as scratch:
             directory = Path(scratch)
-            with session(False):
-                apply(directory,stage(directory,options),root)
+            with session(not plan.full):
+                apply(directory,stage(directory,options,plan),root)
+        if not plan.full:
+            print('安装已完成。可用 --restore 撤销。')
+            if not plan.assets:
+                print('请注销后重新登录以应用主题。')
 
 
 def test(options):
     global HOME
+    full = compat.select((6,8,4),(6,12,1))
+    assert full.full
     with tempfile.TemporaryDirectory(prefix='plasma-test-') as tmp:
         HOME = Path(tmp)/'new user'
         (HOME/CFG).mkdir(parents=True)
@@ -362,7 +413,7 @@ def test(options):
         with session(True):
             for i in range(2):
                 directory = Path(tmp)/str(i)
-                apply(directory,stage(directory,options),root)
+                apply(directory,stage(directory,options,full),root)
                 conf = read(HOME/LAYOUT)
                 assert conf.count('plugin=local.win11.network\n')==1
                 assert conf.count('plugin=org.kde.panel\n')==2 and 'plugin=old' not in conf
@@ -390,7 +441,42 @@ def test(options):
             for manifest in sorted(root.glob('*/manifest.json'),reverse=True):
                 restore(manifest.parent)
         assert files == {p:p.read_bytes() for p in HOME.rglob('*') if not p.is_relative_to(root) and p.is_file()}
-        print('临时用户连续两次安装、图标链接和两次还原验证通过。')
+        print('完整模式连续两次安装、图标链接和两次还原验证通过。')
+        for index, plan in enumerate([compat.select((6,9,0),(6,12,1)),
+                                      compat.select((7,0,0),(7,0,0)),
+                                      compat.select((8,0,0),(8,0,0))]):
+            directory = Path(tmp)/f'fallback-{index}'
+            targets = stage(directory,options,plan)
+            assert LAYOUT not in targets and CFG/'kwinrc' not in targets
+            assert all('plasmoids' not in p.parts and 'kwin' not in p.parts for p in targets)
+            assert any('icons' in p.parts for p in targets)
+            assert any('color-schemes' in p.parts for p in targets)
+            assert not any(p.suffix in ('.qml','.js','.sh') for p in directory.rglob('*'))
+            if index:
+                assert plan.assets and all(p.is_relative_to(SHARE) for p in targets)
+            else:
+                assert plan.mode == 'theme' and CFG/'kdeglobals' in targets
+                assert 'LookAndFeelPackage=' not in read(directory/CFG/'kdeglobals')
+            apply(directory,targets,root)
+            assert read(HOME/LAYOUT) == files[HOME/LAYOUT].decode()
+            restore(next(root.glob('*/manifest.json')).parent)
+            assert files == {p:p.read_bytes() for p in HOME.rglob('*') if not p.is_relative_to(root) and p.is_file()}
+        palette = HOME/CFG/'kdeglobals'
+        original = '[General]\nColorScheme=Old\nName=untouched\n[Icons]\nTheme=Old\n[Sounds]\nTheme=keep\n'
+        palette.write_text(original)
+        plan = compat.select((7,1,0),(7,0,0),globals_text=original)
+        assert plan.portable
+        directory = Path(tmp)/'portable'
+        targets = stage(directory,options,plan)
+        assert [p for p in targets if p.is_relative_to(CFG)] == [CFG/'kdeglobals']
+        apply(directory,targets,root)
+        assert 'ColorScheme=WindowsModernLight' in read(palette)
+        assert 'Theme='+load('settings.json')['kdeglobals']['Icons']['Theme'] in read(palette)
+        assert 'Name=untouched' in read(palette) and '[Sounds]\nTheme=keep' in read(palette)
+        assert read(HOME/LAYOUT) == files[HOME/LAYOUT].decode()
+        restore(next(root.glob('*/manifest.json')).parent)
+        assert read(palette) == original
+        print('模拟 Plasma 6.9、7 和 8 的主题、通用和资源模式验证通过。')
 
 
 if __name__ == '__main__':

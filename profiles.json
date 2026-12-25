@@ -1,0 +1,12 @@
+{
+  "full": [
+    {
+      "id": "plasma-6.8",
+      "plasma": [6, 8],
+      "qt_major": 6,
+      "qt_min": [6, 8, 0]
+    }
+  ],
+  "theme": [[6, 6]],
+  "portable_from": 7
+}
