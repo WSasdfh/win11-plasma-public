@@ -1,0 +1,2 @@
+Source: https://github.com/Jeysef/KDE-Windows-Modern at e211171add1422fee8b7c160a74742cad5197c93
+Local adaptations: light global defaults, no layout reset, Plasma metadata, panel opacity, start logo, menu sizing and Chinese translation.

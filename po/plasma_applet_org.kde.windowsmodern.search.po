@@ -1,0 +1,43 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "@action:button taskbar button"
+msgid "Search"
+msgstr "搜索"
+
+msgctxt "@action:button taskbar search box"
+msgid "Search"
+msgstr "搜索"
+
+msgctxt "@info"
+msgid "Vertical panels always show the icon."
+msgstr "垂直面板始终显示图标。"
+
+msgctxt "@info:placeholder taskbar search box"
+msgid "Search"
+msgstr "搜索"
+
+msgctxt "@info:tooltip"
+msgid "Open Start and search"
+msgstr "打开开始菜单并搜索"
+
+msgctxt "@info:tooltip"
+msgid "Search"
+msgstr "搜索"
+
+msgctxt "@label:group"
+msgid "Show search as:"
+msgstr "搜索显示方式"
+
+msgctxt "@option:radio"
+msgid "Search box"
+msgstr "搜索框"
+
+msgctxt "@option:radio"
+msgid "Search icon only"
+msgstr "仅显示搜索图标"
+
+msgid "General"
+msgstr "常规"

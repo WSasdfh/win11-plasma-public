@@ -1,0 +1,17 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Name": "Win11 系统监测",
+    "Id": "local.win11.monitor",
+    "Version": "1.0",
+    "Category": "System Information",
+    "Icon": "utilities-system-monitor",
+    "License": "GPL-3.0-only",
+    "Authors": [
+      {
+        "Name": "Local"
+      }
+    ]
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

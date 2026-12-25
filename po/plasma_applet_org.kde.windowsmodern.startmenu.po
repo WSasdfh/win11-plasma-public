@@ -1,0 +1,225 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "@action:button the Start menu button"
+msgid "Start"
+msgstr "开始"
+
+msgctxt "@info:tooltip"
+msgid "Open the Start menu"
+msgstr "打开开始菜单"
+
+msgctxt "@info:tooltip %1 is the user's name"
+msgid "%1 — Manage account"
+msgstr "%1 — 管理账户"
+
+msgctxt "@item:inlistbox Start menu layout"
+msgid "Classic"
+msgstr "经典"
+
+msgctxt "@item:inmenu Open icon chooser dialog"
+msgid "Choose…"
+msgstr "选择…"
+
+msgctxt "@item:inmenu Reset icon to default"
+msgid "Clear Icon"
+msgstr "清除图标"
+
+msgid "Actions"
+msgstr "操作"
+
+msgid "Add to Favorites"
+msgstr "固定到开始菜单"
+
+msgid "All"
+msgstr "全部"
+
+msgid "All apps"
+msgstr "所有应用"
+
+msgid "All apps sort"
+msgstr "所有应用排序"
+
+msgid "Applications (*.desktop)"
+msgstr "应用程序 (*.desktop)"
+
+msgid "Apps"
+msgstr "应用"
+
+msgid "Automatic"
+msgstr "自动"
+
+msgid "Automatic: %1"
+msgstr "自动选择 %1"
+
+msgid "Automatic: no updater found"
+msgstr "未检测到更新程序"
+
+msgid "Back"
+msgstr "返回"
+
+msgid "Category"
+msgstr "类别"
+
+msgid "Center"
+msgstr "居中"
+
+msgid "Center bottom"
+msgstr "底部居中"
+
+msgid "Choose app…"
+msgstr "选择应用…"
+
+msgid "Choose the Update icon"
+msgstr "选择更新图标"
+
+msgid "Choose the application that installs updates"
+msgstr "选择安装更新的应用"
+
+msgid "Default"
+msgstr "默认"
+
+msgid "Default icon"
+msgstr "默认图标"
+
+msgid "Documents"
+msgstr "文档"
+
+msgid "Downloads"
+msgstr "下载"
+
+msgid "Edit Applications…"
+msgstr "编辑应用程序…"
+
+msgid "Files"
+msgstr "文件"
+
+msgid "Folders next to the power button:"
+msgstr "电源按钮旁的文件夹"
+
+msgid "Follow desktop theme"
+msgstr "跟随桌面主题"
+
+msgid "General"
+msgstr "常规"
+
+msgid "Home"
+msgstr "主文件夹"
+
+msgid "Icon:"
+msgstr "图标"
+
+msgid "Layout"
+msgstr "布局"
+
+msgid ""
+"Leave empty to open this system's software updater (Discover, Pamac, GNOME "
+"Software, Mint Update…). Otherwise pick an application or type a command."
+msgstr "留空时使用系统更新程序。也可以选择应用或输入命令。"
+
+msgid "Left bottom"
+msgstr "左下角"
+
+msgid "Lock"
+msgstr "锁定"
+
+msgid "Log out"
+msgstr "注销"
+
+msgid "Manage account"
+msgstr "管理账户"
+
+msgid "Menu position"
+msgstr "菜单位置"
+
+msgid "Menu translucency"
+msgstr "菜单透明度"
+
+msgid "Music"
+msgstr "音乐"
+
+msgid "Name (A-Z)"
+msgstr "名称（升序）"
+
+msgid "Name (Z-A)"
+msgstr "名称（降序）"
+
+msgid "No software updater found. Choose one in the Start menu settings."
+msgstr "未找到更新程序，请在开始菜单设置中选择。"
+
+msgid "On All Activities"
+msgstr "所有活动"
+
+msgid "On the Current Activity"
+msgstr "当前活动"
+
+msgid "Opaque"
+msgstr "不透明"
+
+msgid "Open"
+msgstr "打开"
+
+msgid "Opens:"
+msgstr "打开"
+
+msgid "Pictures"
+msgstr "图片"
+
+msgid "Pinned"
+msgstr "已固定"
+
+msgid "Places"
+msgstr "位置"
+
+msgid "Power"
+msgstr "电源"
+
+msgid "Recent Items"
+msgstr "最近使用"
+
+msgid "Remove from Favorites"
+msgstr "从开始菜单取消固定"
+
+msgid "Restart"
+msgstr "重启"
+
+msgid "Run..."
+msgstr "运行…"
+
+msgid "Search for apps, settings, and documents"
+msgstr "搜索应用、设置和文档"
+
+msgid "Search programs and files"
+msgstr "搜索程序和文件"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Show in Favorites"
+msgstr "在收藏中显示"
+
+msgid "Show places column"
+msgstr "显示位置栏"
+
+msgid "Shut down"
+msgstr "关机"
+
+msgid "Sleep"
+msgstr "睡眠"
+
+msgid "Terminal"
+msgstr "终端"
+
+msgid "This PC"
+msgstr "此电脑"
+
+msgid "Translucent"
+msgstr "半透明"
+
+msgid "Update"
+msgstr "更新"
+
+msgid "Update shortcut"
+msgstr "更新快捷方式"

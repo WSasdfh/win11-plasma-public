@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.log
+*.bak
+*~
+.env*
+.idea/
+.vscode/
+*.bundle

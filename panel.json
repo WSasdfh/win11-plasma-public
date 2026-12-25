@@ -1,0 +1,171 @@
+{
+  "[Containments][2537]": {
+    "formfactor": "2",
+    "immutability": "1",
+    "lastScreen": "0",
+    "location": "4",
+    "plugin": "org.kde.panel",
+    "wallpaperplugin": "org.kde.image"
+  },
+  "[Containments][2537][Applets][2540]": {
+    "immutability": "1",
+    "plugin": "org.kde.plasma.icontasks"
+  },
+  "[Containments][2537][Applets][2540][Configuration][General]": {
+    "iconSpacing": "0",
+    "launchers": "preferred://filemanager,preferred://browser,applications:org.kde.konsole.desktop,applications:org.kde.plasma-systemmonitor.desktop",
+    "maxStripes": "1"
+  },
+  "[Containments][2537][Applets][2541]": {
+    "immutability": "1",
+    "plugin": "org.kde.plasma.marginsseparator"
+  },
+  "[Containments][2537][Applets][2542]": {
+    "formfactor": "0",
+    "immutability": "1",
+    "lastScreen": "0",
+    "location": "0",
+    "plugin": "org.kde.plasma.systemtray",
+    "popupHeight": "464",
+    "popupWidth": "432",
+    "wallpaperplugin": "org.kde.image"
+  },
+  "[Containments][2537][Applets][2542][Applets][2543]": {
+    "immutability": "1",
+    "plugin": "org.kde.kdeconnect"
+  },
+  "[Containments][2537][Applets][2542][Applets][2544]": {
+    "immutability": "1",
+    "plugin": "local.win11.network"
+  },
+  "[Containments][2537][Applets][2542][Applets][2545]": {
+    "immutability": "1",
+    "plugin": "org.kde.plasma.cameraindicator"
+  },
+  "[Containments][2537][Applets][2542][Applets][2546]": {
+    "immutability": "1",
+    "plugin": "org.kde.plasma.clipboard"
+  },
+  "[Containments][2537][Applets][2542][Applets][2547]": {
+    "immutability": "1",
+    "plugin": "org.kde.plasma.devicenotifier"
+  },
+  "[Containments][2537][Applets][2542][Applets][2548]": {
+    "immutability": "1",
+    "plugin": "org.kde.plasma.manage-inputmethod"
+  },
+  "[Containments][2537][Applets][2542][Applets][2549]": {
+    "immutability": "1",
+    "plugin": "org.kde.plasma.notifications"
+  },
+  "[Containments][2537][Applets][2542][Applets][2550]": {
+    "immutability": "1",
+    "plugin": "org.kde.plasma.keyboardindicator"
+  },
+  "[Containments][2537][Applets][2542][Applets][2551]": {
+    "immutability": "1",
+    "plugin": "org.kde.plasma.weather"
+  },
+  "[Containments][2537][Applets][2542][Applets][2552]": {
+    "immutability": "1",
+    "plugin": "org.kde.kscreen"
+  },
+  "[Containments][2537][Applets][2542][Applets][2553]": {
+    "immutability": "1",
+    "plugin": "org.kde.plasma.dwellclicker"
+  },
+  "[Containments][2537][Applets][2542][Applets][2554]": {
+    "immutability": "1",
+    "plugin": "org.kde.plasma.keyboardlayout"
+  },
+  "[Containments][2537][Applets][2542][Applets][2555]": {
+    "immutability": "1",
+    "plugin": "org.kde.plasma.volume"
+  },
+  "[Containments][2537][Applets][2542][Applets][2558]": {
+    "immutability": "1",
+    "plugin": "org.kde.plasma.brightness"
+  },
+  "[Containments][2537][Applets][2542][Applets][2559]": {
+    "immutability": "1",
+    "plugin": "org.kde.plasma.battery"
+  },
+  "[Containments][2537][Applets][2542][Applets][2560]": {
+    "immutability": "1",
+    "plugin": "org.kde.plasma.bluetooth"
+  },
+  "[Containments][2537][Applets][2542][Applets][2570]": {
+    "immutability": "1",
+    "plugin": "org.kde.plasma.mediacontroller"
+  },
+  "[Containments][2537][Applets][2542][General]": {
+    "extraItems": "org.kde.kdeconnect,local.win11.network,org.kde.plasma.bluetooth,org.kde.plasma.cameraindicator,org.kde.plasma.devicenotifier,org.kde.plasma.manage-inputmethod,org.kde.plasma.mediacontroller,org.kde.plasma.notifications,org.kde.plasma.keyboardindicator,org.kde.plasma.weather,org.kde.kscreen,org.kde.plasma.battery,org.kde.plasma.brightness,org.kde.plasma.dwellclicker,org.kde.plasma.keyboardlayout,org.kde.plasma.volume,org.kde.plasma.clipboard",
+    "hiddenItems": "local.win11.network,org.kde.plasma.volume,org.kde.plasma.battery,org.kde.plasma.brightness,org.kde.plasma.notifications,org.kde.plasma.bluetooth,org.kde.plasma.manage-inputmethod,org.kde.kscreen",
+    "iconSpacing": "1",
+    "knownItems": "org.kde.kdeconnect,org.kde.plasma.networkmanagement,org.kde.plasma.bluetooth,org.kde.plasma.cameraindicator,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,org.kde.plasma.manage-inputmethod,org.kde.plasma.mediacontroller,org.kde.plasma.notifications,org.kde.plasma.keyboardindicator,org.kde.plasma.weather,org.kde.kscreen,org.kde.plasma.battery,org.kde.plasma.brightness,org.kde.plasma.dwellclicker,org.kde.plasma.keyboardlayout,org.kde.plasma.volume,local.win11.network",
+    "reverseIconOrder": "true"
+  },
+  "[Containments][2537][Applets][2557]": {
+    "immutability": "1",
+    "plugin": "org.kde.windowsmodern.showdesktop"
+  },
+  "[Containments][2537][Applets][2557][Configuration][General]": {
+    "size": "7"
+  },
+  "[Containments][2537][Applets][2561]": {
+    "immutability": "1",
+    "plugin": "org.kde.plasma.panelspacer"
+  },
+  "[Containments][2537][Applets][2562]": {
+    "immutability": "1",
+    "plugin": "org.kde.windowsmodern.startmenu"
+  },
+  "[Containments][2537][Applets][2562][Configuration][General]": {
+    "displayPosition": "2",
+    "menuLayout": "1",
+    "useCustomButtonImage": "true"
+  },
+  "[Containments][2537][Applets][2564]": {
+    "immutability": "1",
+    "plugin": "org.kde.windowsmodern.taskview"
+  },
+  "[Containments][2537][Applets][2565]": {
+    "immutability": "1",
+    "plugin": "org.kde.plasma.panelspacer"
+  },
+  "[Containments][2537][Applets][2566]": {
+    "immutability": "1",
+    "plugin": "local.win11.quick"
+  },
+  "[Containments][2537][Applets][2566][Configuration]": {
+    "popupHeight": "339",
+    "popupWidth": "344"
+  },
+  "[Containments][2537][Applets][2567]": {
+    "immutability": "1",
+    "plugin": "local.win11.center"
+  },
+  "[Containments][2537][Applets][2567][Configuration]": {
+    "popupHeight": "667",
+    "popupWidth": "348"
+  },
+  "[Containments][2537][Applets][2568]": {
+    "immutability": "1",
+    "plugin": "local.win11.weather"
+  },
+  "[Containments][2537][Applets][2568][Configuration]": {
+    "popupHeight": "385",
+    "popupWidth": "340"
+  },
+  "[Containments][2537][Applets][2569]": {
+    "immutability": "1",
+    "plugin": "local.win11.monitor"
+  },
+  "[Containments][2537][Applets][2569][Configuration]": {
+    "popupHeight": "361",
+    "popupWidth": "342"
+  },
+  "[Containments][2537][General]": {
+    "AppletOrder": "2568;2569;2561;2562;2564;2540;2565;2541;2542;2566;2567;2557"
+  }
+}

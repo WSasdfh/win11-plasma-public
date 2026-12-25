@@ -1,0 +1,17 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Name": "Win11 快捷设置",
+    "Id": "local.win11.quick",
+    "Version": "1.0",
+    "Category": "System Information",
+    "Icon": "preferences-system",
+    "License": "GPL-3.0-only",
+    "Authors": [
+      {
+        "Name": "Local"
+      }
+    ]
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

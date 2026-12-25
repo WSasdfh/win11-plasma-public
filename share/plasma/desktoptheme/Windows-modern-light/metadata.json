@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Id": "Windows-modern-light",
+        "Name": "Windows Modern Light",
+        "Authors": [
+            {
+                "Name": "Jeysef"
+            }
+        ],
+        "Version": "1.3.0",
+        "License": "GPL-3.0-only"
+    },
+    "X-Plasma-API": "5.0"
+}

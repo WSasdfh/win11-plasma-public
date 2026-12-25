@@ -1,0 +1,20 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Name": "Win11 天气",
+    "Id": "local.win11.weather",
+    "Version": "1.0",
+    "Category": "Environment and Weather",
+    "Icon": "weather-few-clouds",
+    "License": "GPL-3.0-only",
+    "Authors": [
+      {
+        "Name": "Local"
+      },
+      {
+        "Name": "Percho (weather icons, MIT)"
+      }
+    ]
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

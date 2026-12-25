@@ -1,0 +1,1 @@
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"><kcfgfile name=""/><group name="General"><entry name="city" type="String"><default></default></entry><entry name="preview" type="Int"><default>0</default></entry><entry name="lastForecast" type="String"><default></default></entry></group></kcfg>

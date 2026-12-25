@@ -1,0 +1,40 @@
+--- FolderItemDelegate.qml
++++ FolderItemDelegate.qml
+@@ -33,6 +33,8 @@
+     required property string displayWrapped
+     required property var decoration
+ 
++    // Apply the same visual treatment to every item in the desktop grid.
++    readonly property bool flatDesktop: isOnRootView && !root.useListViewMode
+     property bool isOnRootView: false
+     property bool dragImageBeingGenerated
+ 
+@@ -364,10 +366,19 @@
+                     }
+                     visible: !renaming
+                     renderShadow: main.isOnRootView && !renaming
++                    // Windows 11-style compact shadow: 1px down-right offset, tight blur, no outline
++                    layer.effect: DropShadow {
++                        horizontalOffset: 1
++                        verticalOffset: 1
++                        radius: 1.2
++                        samples: 5
++                        spread: 0.15
++                        color: Qt.rgba(0, 0, 0, 0.55)
++                    }
+                     opacity: main.isHidden ? 0.6 : 1
+ 
+                     text: main.displayWrapped
+-                    font.italic: main.isLink
++                    font.italic: main.isLink && !main.flatDesktop
+                     wrapMode: (maximumLineCount === 1) ? Text.NoWrap : Text.Wrap
+                     horizontalAlignment: Text.AlignHCenter
+                 }
+@@ -420,6 +431,7 @@
+                     id: iconShadowComponent
+ 
+                     DropShadow {
++                        visible: !main.flatDesktop
+                         anchors.fill: icon
+ 
+                         z: 1

@@ -1,0 +1,17 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Name": "Win11 通知中心和日历",
+    "Id": "local.win11.center",
+    "Version": "1.0",
+    "Category": "System Information",
+    "Icon": "notifications",
+    "License": "GPL-3.0-only",
+    "Authors": [
+      {
+        "Name": "Local"
+      }
+    ]
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

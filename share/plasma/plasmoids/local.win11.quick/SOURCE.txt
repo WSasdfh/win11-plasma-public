@@ -1,0 +1,1 @@
+Components, lib and js adapted from Jeysef/KDE-Windows-Modern (GPL-3.0), e211171add1422fee8b7c160a74742cad5197c93. Local Chinese strings and desktop integration.

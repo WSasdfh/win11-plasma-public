@@ -1,0 +1,14 @@
+{
+  "KPackageStructure":"Plasma/LookAndFeel",
+  "KPlugin":{
+    "Id":"local.win11.welcome",
+    "Name":"Windows 11 Welcome",
+    "Name[zh_CN]":"Windows 11 欢迎",
+    "Description":"Welcome screen for Plasma",
+    "Description[zh_CN]":"蓝色渐变背景、圆形账户头像与欢迎动画",
+    "Version":"1.0",
+    "License":"GPL-3.0-only",
+    "Authors":[{"Name":"Local"}]
+  },
+  "X-Plasma-APIVersion":"2"
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "key": "applications:org.kde.dolphin.desktop"
+  },
+  {
+    "key": "applications:systemsettings.desktop"
+  },
+  {
+    "key": "group:utils",
+    "name": "工具",
+    "apps": [
+      "applications:org.kde.kcalc.desktop",
+      "applications:org.kde.kate.desktop",
+      "applications:org.kde.spectacle.desktop"
+    ]
+  },
+  {
+    "key": "applications:org.kde.konsole.desktop"
+  },
+  {
+    "key": "applications:org.kde.plasma-systemmonitor.desktop"
+  },
+  {
+    "key": "applications:firefox.desktop"
+  }
+]

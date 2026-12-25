@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "@action:button taskbar button"
+msgid "Task View"
+msgstr "任务视图"
+
+msgctxt "@info:tooltip"
+msgid "Show all windows and desktops"
+msgstr "显示所有窗口和桌面"
+
+msgctxt "@info:tooltip"
+msgid "Task View"
+msgstr "任务视图"
